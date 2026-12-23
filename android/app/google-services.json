@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "563182874895",
+    "project_id": "padi-app-98df3",
+    "storage_bucket": "padi-app-98df3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563182874895:android:ee509940fd987ff80ace7a",
+        "android_client_info": {
+          "package_name": "com.example.p_walid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHPeQHpLTWXbrsF5mq1ZV3UlxrQrsJmO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

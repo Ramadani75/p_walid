@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Aturan keamanan Cloud Firestore mengikuti Subbab 11.2 Blueprint PadiScan.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admin/$(request.auth.uid));
+    }
+
+    // Tabel 6.1: data akun admin (pakar agronomi)
+    match /admin/{adminId} {
+      allow read: if isSignedIn() && request.auth.uid == adminId;
+      allow write: if false; // Dikelola manual lewat Firebase Console
+    }
+
+    // Data profil petani (dibuat saat registrasi petani)
+    match /petani/{petaniId} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == petaniId);
+      allow create, update: if isSignedIn() && request.auth.uid == petaniId;
+      allow delete: if isAdmin();
+    }
+
+    // Tabel 6.2: data penyakit (baca publik/pengguna, ubah hanya admin)
+    match /penyakit/{penyakitId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Tabel 6.3: data penanganan PHT (baca publik/pengguna, ubah hanya admin)
+    match /penanganan/{penangananId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Tabel 6.4: log pemindaian (pengguna tambah log, baca/kelola hanya admin)
+    match /log_scan/{scanId} {
+      allow create: if isSignedIn();
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
